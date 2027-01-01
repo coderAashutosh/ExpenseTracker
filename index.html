@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><title>Ledger · Personal Finance · V13</title>
+<style>
+:root{--bg:#eef2f9;--card:rgba(255,255,255,.76);--solid:#fff;--text:#172033;--muted:#69758b;--line:rgba(110,128,160,.19);--accent:#655cf6;--cyan:#21b8d5;--pink:#f06c9b;--green:#16a879;--orange:#f1a43c;--shadow:0 18px 48px rgba(48,62,100,.11)}
+[data-theme=dark]{--bg:#0b1020;--card:rgba(24,33,54,.78);--solid:#182136;--text:#f1f5ff;--muted:#9ba9c2;--line:rgba(165,185,225,.14);--accent:#9a91ff;--cyan:#45d1e9;--pink:#ff83ad;--green:#52d5a7;--orange:#ffc06b;--shadow:0 18px 48px rgba(0,0,0,.28)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(101,92,246,.15),transparent 32%),radial-gradient(ellipse at 90% 8%,rgba(33,184,213,.13),transparent 28%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1240px;margin:auto;padding:26px 24px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:21px;background:linear-gradient(135deg,#7167ff,#20c5d7);box-shadow:0 10px 25px #655cf64a}.brand b{font-size:17px;letter-spacing:.2px}.muted,.sub{color:var(--muted)}.muted{font-size:12px}.greeting{font-size:clamp(20px,3vw,29px);font-weight:800;letter-spacing:-.8px;margin:0}.greeting span{background:linear-gradient(90deg,var(--accent),var(--cyan));background-clip:text;color:transparent}.top-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(16px);color:var(--text);padding:10px 14px;border-radius:13px;font-weight:650;box-shadow:0 5px 16px rgba(40,55,90,.06);transition:.2s transform,.2s box-shadow,.2s background}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(50,65,110,.14)}.btn.primary{color:white;border:0;background:linear-gradient(120deg,#6b60f5,#22b9d4)}.btn.danger{color:#ed6478;border-color:#ed647844}.btn.glass{background:rgba(255,255,255,.13);backdrop-filter:blur(18px);border-color:rgba(255,255,255,.23)}
+.nav{display:flex;gap:9px;margin:22px 0 20px;flex-wrap:wrap}.nav button{border-radius:999px;padding:10px 17px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-weight:700;transition:.2s}.nav button.active{background:linear-gradient(120deg,#6b60f5,#22b9d4);color:#fff;border-color:transparent;box-shadow:0 8px 22px #655cf633}
+.page{display:none;animation:enter .32s ease}.page.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:8px 0 16px}.hero h2{font-size:22px;margin:0 0 3px;letter-spacing:-.5px}.hero p{margin:0;color:var(--muted);font-size:12px}.field input,.field select,.monthpick{width:100%;background:var(--solid);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 12px;outline:none}.field input:focus,.field select:focus,.monthpick:focus{border-color:var(--accent);box-shadow:0 0 0 3px #655cf622}.field{display:grid;gap:6px;min-width:0}.field label{font-size:10px;font-weight:800;letter-spacing:.8px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);backdrop-filter:blur(18px);min-width:0}.metric:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-34px;top:-43px;background:var(--orb,rgba(101,92,246,.14));filter:blur(1px)}.metric .label{font-size:10px;letter-spacing:.9px;font-weight:850;color:var(--muted)}.metric .value{font-size:clamp(20px,2.4vw,27px);font-weight:850;letter-spacing:-.8px;margin:9px 0 2px}.metric .sub{font-size:11px}.accent{--orb:rgba(101,92,246,.22)}.teal{--orb:rgba(33,184,213,.2)}.rose{--orb:rgba(240,108,155,.2)}.amber{--orb:rgba(241,164,60,.2)}.green{color:var(--green)}.red{color:var(--pink)}
+.section-title{font-size:14px;font-weight:800;margin:24px 0 11px}.chart{height:240px;position:relative}.chart svg{width:100%;height:100%;overflow:visible}.legend{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:7px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.wide{grid-column:span 2}.formcard h3{margin:0 0 4px}.formcard .hint{font-size:12px;color:var(--muted);margin:0 0 17px}.form-actions{display:flex;align-items:end;gap:9px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;margin-top:12px}.table{width:100%;border-collapse:collapse;min-width:640px}.table th,.table td{padding:12px 13px;border-bottom:1px solid var(--line);text-align:left;font-size:12px}.table th{font-size:10px;letter-spacing:.7px;color:var(--muted);background:rgba(120,140,180,.08)}.pill{display:inline-block;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:800;background:rgba(101,92,246,.12);color:var(--accent)}.note{margin-top:13px;padding:12px 14px;border-radius:13px;background:rgba(101,92,246,.08);color:var(--muted);font-size:12px}.toast{position:fixed;z-index:30;bottom:24px;left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#172033;color:#fff;padding:12px 17px;border-radius:14px;box-shadow:0 12px 30px #0003;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}.empty{text-align:center;color:var(--muted);padding:28px}.monthrow{display:flex;gap:10px;align-items:center}.monthpick{width:auto}.float{position:fixed;right:22px;bottom:22px;z-index:10;border-radius:18px;padding:14px 18px;background:linear-gradient(120deg,rgba(107,96,245,.88),rgba(34,185,212,.88));color:white;border:1px solid #ffffff55;backdrop-filter:blur(18px);box-shadow:0 14px 32px #655cf644;font-weight:800;transition:.2s}.float:hover{transform:translateY(-4px) scale(1.02)}
+/* faux-depth chart bars */.bar3d{filter:drop-shadow(0 5px 4px rgba(25,35,65,.2));transition:opacity .2s}.bar3d:hover{opacity:.75}.chartcard{perspective:900px}.chartcard .chart{transform:rotateX(2deg);transform-origin:center bottom}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.shell{padding:17px 13px 75px}header{align-items:flex-start}.top-actions{max-width:150px}.top-actions .btn{padding:8px 10px;font-size:11px}.two{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr 1fr}.wide{grid-column:span 2}.card{padding:15px}.nav{gap:6px}.nav button{padding:9px 12px;font-size:12px}.float{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:white;color:#111}.shell{padding:0}.top,.nav,.top-actions,.float,#expensePage,#accountsPage,.hero .monthpick,.no-print{display:none!important}#dashboardPage{display:block!important}.card{box-shadow:none;background:white;border:1px solid #ccc;break-inside:avoid}.table th{background:#eee}}
+
+.budget-list{display:grid;gap:10px;margin-top:16px}.budget-row{padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(120,140,180,.06)}.budget-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:750}.track{height:9px;background:rgba(120,140,180,.18);border-radius:99px;overflow:hidden;margin:9px 0 5px}.track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#655cf6,#21b8d5)}.track.over span{background:linear-gradient(90deg,#f1a43c,#ef647b)}.budget-meta{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}.rec-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.rec-item:last-child{border-bottom:0}.rec-actions{display:flex;gap:6px;flex-wrap:wrap}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:17px}.cal-day,.cal-head{min-width:0;text-align:center;border-radius:10px;padding:8px 2px;font-size:11px}.cal-head{color:var(--muted);font-weight:800}.cal-day{background:rgba(120,140,180,.07);border:1px solid var(--line);color:var(--text);min-height:48px}.cal-day.has-spend{background:color-mix(in srgb,#22c55e var(--heat),var(--solid));border-color:transparent}.cal-day.selected{outline:2px solid var(--accent)}.cal-day small{display:block;font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cal-day.blank{visibility:hidden}@media(max-width:560px){.rec-item{align-items:flex-start;flex-direction:column}.calendar{gap:4px}.cal-day{min-height:43px;padding:6px 1px}}
+
+.milestone-list{display:grid;gap:9px;margin-top:15px}.milestone-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:rgba(120,140,180,.05)}.milestone-item b{font-size:13px}.milestone-progress{height:7px;background:rgba(120,140,180,.16);border-radius:9px;overflow:hidden;margin-top:7px}.milestone-progress span{display:block;height:100%;background:linear-gradient(90deg,#8b7cff,#24c6d9);border-radius:9px}.achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.achievement-card{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:17px;min-height:145px}.achievement-card.locked{opacity:.58;filter:saturate(.35)}.achievement-icon{font-size:30px;margin-bottom:7px}.achievement-card b{display:block;font-size:13px}.achievement-card small{color:var(--muted)}.achievement-card.unlocked{background:linear-gradient(145deg,rgba(255,194,76,.13),rgba(101,92,246,.10));border-color:rgba(241,164,60,.45)}.celebration{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:20px;background:rgba(5,9,22,.78);backdrop-filter:blur(9px);overflow:hidden}.celebration.show{display:grid}.celebrate-card{position:relative;z-index:2;width:min(440px,100%);padding:30px 25px 25px;text-align:center;border:1px solid rgba(255,255,255,.2);border-radius:27px;background:linear-gradient(145deg,#202b49,#121a31);color:#f8faff;box-shadow:0 28px 90px #0008;animation:popin .45s cubic-bezier(.2,.9,.2,1.2)}.celebrate-card h2{font-size:29px;margin:8px 0}.celebrate-card p{color:#c6d1e6;margin:0 auto 19px;max-width:320px}.celebrate-card .eyebrow{font-size:10px;letter-spacing:2px;color:#9daaff;font-weight:800}.trophy{font-size:64px;filter:drop-shadow(0 8px 15px #ffc04b55);animation:bob 1.6s ease-in-out infinite}.achievement-pill{display:inline-block;border:1px solid #f3c66b66;color:#ffda91;border-radius:30px;padding:7px 13px;font-size:10px;letter-spacing:1px;margin-bottom:20px}.celebrate-close{position:absolute;right:13px;top:10px;background:transparent;border:0;color:#cbd5e1;font-size:25px}.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti i{position:absolute;top:-20px;width:9px;height:15px;border-radius:2px;animation:fall var(--dur) linear forwards;transform:rotate(var(--rot));left:var(--x);background:var(--c)}@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(760deg)}}@keyframes popin{from{opacity:0;transform:scale(.78) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes bob{50%{transform:translateY(-7px) rotate(4deg)}}@media(prefers-reduced-motion:reduce){.confetti i,.trophy,.celebrate-card{animation:none}}
+.goal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.goal-card{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:17px;box-shadow:var(--shadow)}.goal-card.done{border-color:rgba(22,168,121,.48);background:linear-gradient(145deg,rgba(22,168,121,.12),rgba(101,92,246,.08))}.goal-card h3{font-size:15px;margin:0 0 4px}.goal-card p{font-size:12px;color:var(--muted);margin:7px 0}.goal-progress{height:8px;background:rgba(120,140,180,.18);border-radius:99px;overflow:hidden;margin:12px 0 6px}.goal-progress span{display:block;height:100%;background:linear-gradient(90deg,#655cf6,#21b8d5);border-radius:99px}.goal-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.goal-actions .btn{padding:8px 11px;font-size:11px}.goal-meta{font-size:11px;color:var(--muted)}.goal-done-mark{font-size:24px;color:var(--green)}@media(max-width:560px){.goal-grid{grid-template-columns:1fr}}
+
+/* Ledger V11 visual refresh */
+:root{--accent:#655cf6;--cyan:#19b8d2}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(101,92,246,.13),transparent 34%),radial-gradient(ellipse at 92% 12%,rgba(25,184,210,.10),transparent 30%),var(--bg)}
+
+.brand{letter-spacing:.02em}
+.nav{gap:8px;padding:12px 0}
+.nav button{border:1px solid transparent;border-radius:12px;padding:10px 14px;transition:background .2s,border-color .2s,transform .2s}
+.nav button:hover{background:rgba(101,92,246,.10);border-color:rgba(101,92,246,.25);transform:translateY(-1px)}
+.nav button.active{background:linear-gradient(135deg,rgba(101,92,246,.20),rgba(25,184,210,.12));border-color:rgba(101,92,246,.35)}
+.card{border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);border-color:rgba(101,92,246,.35);box-shadow:0 20px 52px rgba(48,62,100,.15)}
+.hero{padding:20px 0}
+.btn{border-radius:12px;transition:transform .16s,filter .16s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+input,select,textarea{border-radius:11px}
+.pin-gate{position:fixed;inset:0;z-index:10000;display:none;place-items:center;padding:20px;background:rgba(4,8,18,.88);backdrop-filter:blur(18px)}
+.pin-panel{width:min(100%,410px);padding:30px;border:1px solid rgba(150,160,205,.25);border-radius:26px;background:linear-gradient(145deg,#171f35,#0d1426);color:#f5f7ff;box-shadow:0 30px 100px #0009;text-align:center}
+.pin-brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;letter-spacing:.1em;font-size:13px}
+.pin-brand small{display:block;font-size:9px;letter-spacing:.18em;color:#9ca8c4;margin-top:3px}
+.pin-logo{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:linear-gradient(135deg,#655cf6,#19b8d2);font-size:20px}
+.pin-icon{display:grid;place-items:center;width:58px;height:58px;margin:25px auto 14px;border-radius:18px;background:rgba(101,92,246,.16);color:#a9a3ff;font-size:30px}
+.pin-panel h2{margin:0 0 8px;font-size:24px}.pin-panel p{color:#aeb8d0;font-size:13px;line-height:1.6}
+.pin-panel input{display:block;width:100%;margin:22px 0 8px;padding:15px;border:1px solid #394563;border-radius:13px;background:#0a1020;color:white;text-align:center;font-size:24px;letter-spacing:.45em;outline:none}
+.pin-panel input:focus{border-color:#817aff;box-shadow:0 0 0 3px rgba(101,92,246,.18)}
+.pin-submit{width:100%;justify-content:center;margin-top:10px}.pin-cancel{width:100%;justify-content:center;margin-top:8px;background:transparent}
+.pin-error{min-height:18px;color:#ff8f9c;font-size:12px}.pin-note{margin:18px 0 0!important;font-size:10px!important;color:#8490aa!important}
+@media(max-width:680px){.nav{position:sticky;top:0;z-index:30;display:flex;overflow-x:auto;white-space:nowrap;background:var(--bg);padding:9px 0;scrollbar-width:thin}.nav button{flex:0 0 auto}.top-actions{display:flex;flex-wrap:wrap}.tablewrap{overflow-x:auto}.table{min-width:650px}.card:hover{transform:none}.pin-panel{padding:24px}}
+
+/* Theme-aware Ledger header polish */
+header{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:22px 24px;
+  margin:0 0 26px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:var(--card);
+  color:var(--text);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+header .brand b{color:var(--text)}
+header .brand .muted{color:var(--muted)}
+header .greeting{color:var(--text);margin-top:15px}
+header .top-actions{align-items:center}
+header .top-actions .btn{
+  color:var(--text);
+  background:var(--solid);
+  border-color:var(--line);
+}
+header .top-actions .btn:hover{
+  border-color:var(--accent);
+  background:var(--card);
+}
+[data-theme=dark] header{
+  background:linear-gradient(135deg,rgba(24,33,54,.94),rgba(18,27,46,.90));
+  border-color:rgba(165,185,225,.16);
+}
+[data-theme=dark] header .top-actions .btn{
+  background:rgba(255,255,255,.055);
+  color:var(--text);
+}
+[data-theme=dark] header .top-actions .btn:hover{background:rgba(154,145,255,.13)}
+@media(max-width:760px){
+  header{align-items:flex-start;flex-direction:column;padding:18px;margin-bottom:20px}
+  header .top-actions{justify-content:flex-start;width:100%}
+  header .greeting{margin-top:12px}
+}
+@media(max-width:440px){
+  header{padding:15px;border-radius:17px}
+  header .top-actions{gap:6px}
+  header .top-actions .btn{padding:8px 10px;font-size:12px}
+  header .greeting{font-size:22px}
+}
+
+/* V13 PIN + recovery-key encrypted vault gate */
+.security-gate{position:fixed;inset:0;z-index:100000;display:none;place-items:center;padding:20px;background:rgba(3,7,18,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.security-panel{width:min(100%,430px);padding:30px;border:1px solid rgba(160,180,225,.22);border-radius:26px;background:linear-gradient(145deg,#18233a,#0c1425);color:#f6f8ff;box-shadow:0 30px 100px #000a;text-align:center}
+.security-brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:850;letter-spacing:.1em;font-size:13px}
+.security-brand small{display:block;font-size:9px;letter-spacing:.18em;color:#9ca8c4;margin-top:3px}
+.security-logo{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#655cf6,#19b8d2);font-size:20px}
+.security-symbol{display:grid;place-items:center;width:60px;height:60px;margin:25px auto 14px;border-radius:19px;background:rgba(101,92,246,.17);color:#b4afff;font-size:30px}
+.security-panel h2{margin:0 0 8px;font-size:24px}.security-panel p{color:#b4bfd7;font-size:13px;line-height:1.65}
+.security-panel input{display:block;width:100%;margin:14px 0;padding:15px;border:1px solid #394563;border-radius:13px;background:#080f20;color:white;font-size:16px;outline:none}
+.security-panel input:focus{border-color:#817aff;box-shadow:0 0 0 3px rgba(101,92,246,.18)}
+.security-submit{width:100%;justify-content:center;margin-top:10px}.security-panel.pin-rejected{animation:pinReject .38s ease-in-out}@keyframes pinReject{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}.security-error{min-height:20px;color:#ff929f;font-size:12px}.security-note{margin:18px 0 0!important;font-size:10px!important;color:#8e9ab4!important}
+
+/* Subtle skeleton transition shown after a successful PIN unlock */
+.unlock-skeleton{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:22px;background:var(--bg);}
+.unlock-skeleton.show{display:flex;animation:skeletonFadeIn .22s ease-out both}
+.skeleton-wrap{width:min(100%,1040px);display:grid;gap:18px}
+.skeleton-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.skeleton-brand{width:190px;height:38px;border-radius:12px}
+.skeleton-actions{display:flex;gap:8px}.skeleton-actions i{display:block;width:66px;height:30px;border-radius:10px}
+.skeleton-heading{width:230px;height:24px;border-radius:8px;margin:8px 0 2px}
+.skeleton-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.skeleton-card{height:118px;border-radius:18px}.skeleton-chart{height:250px;border-radius:20px}
+.skeleton-line{height:13px;width:42%;border-radius:8px;margin:0 0 2px}
+.skeleton-shape{position:relative;overflow:hidden;background:rgba(130,145,175,.14);border:1px solid rgba(130,145,175,.09)}
+.skeleton-shape:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent);animation:skeletonShimmer 1.15s ease-in-out infinite}
+@keyframes skeletonShimmer{100%{transform:translateX(100%)}}
+@keyframes skeletonFadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:680px){.skeleton-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skeleton-card{height:100px}.skeleton-chart{height:190px}.skeleton-brand{width:145px}.skeleton-actions i{width:35px}}
+@media(prefers-reduced-motion:reduce){.skeleton-shape:after{animation:none}.unlock-skeleton.show{animation:none}}
+
+</style></head>
+<body><main class="shell">
+<header><div><div class="brand"><div class="mark">L</div><div><b>LEDGER</b><div class="muted">Your money, clearly organised</div></div></div><h1 class="greeting" style="margin-top:15px">Hi!! <span>Mr. Aashutosh Bansal</span></h1></div><div class="top-actions"><button class="btn" id="themeBtn">◐ Theme</button><button class="btn" id="backupBtn">Backup</button><button class="btn" id="restoreBtn">Restore</button><button class="btn" id="csvBtn">Export CSV</button><input id="backupFile" type="file" accept="application/json" hidden><button class="btn" id="lockNowBtn" type="button">🔒 Lock now</button></div></header>
+<nav class="nav"><button class="active" data-page="dashboardPage">◫ Dashboard</button><button data-page="expensePage">＋ Add expense</button><button data-page="planningPage">◷ Plan & insights</button><button data-page="achievementsPage">🏆 Achievements</button><button data-page="goalsPage">🎯 Goals</button><button data-page="accountsPage">↗ Balances & settings</button></nav>
+<section class="page active" id="dashboardPage">
+<div class="hero"><div><h2>Dashboard overview</h2><p>Account balances and spending at a glance.</p></div><div class="monthrow"><label class="muted" for="month">MONTH</label><input class="monthpick" type="month" id="month"></div></div>
+<div class="grid">
+<div class="card metric accent"><div class="label">TOTAL BANK BALANCE</div><div class="value" id="bankTotal">₹0</div><div class="sub">SBI + HDFC</div></div>
+<div class="card metric teal"><div class="label">MONTHLY INCOME</div><div class="value green" id="income">₹0</div><div class="sub">Deposits received</div></div>
+<div class="card metric rose"><div class="label">MONTHLY EXPENSES</div><div class="value red" id="expenses">₹0</div><div class="sub">Everyday spending</div></div>
+<div class="card metric amber"><div class="label">MONTHLY NET</div><div class="value" id="net">₹0</div><div class="sub">Income minus expenses</div></div>
+</div>
+<div class="section-title">Your bank accounts</div><div class="grid">
+<div class="card metric teal"><div class="label">SBI</div><div class="value" id="sbi">₹0</div><div class="sub" id="sbiFlow">No activity</div></div>
+<div class="card metric accent"><div class="label">HDFC</div><div class="value" id="hdfc">₹0</div><div class="sub" id="hdfcFlow">No activity</div></div>
+<div class="card"><div class="label">TRANSACTIONS THIS MONTH</div><div class="value" id="txCount">0</div><div class="sub">Income, expenses and transfers</div></div>
+<div class="card"><div class="label">AVERAGE DAILY SPEND</div><div class="value" id="dailyAvg">₹0</div><div class="sub">Based on selected month</div></div>
+</div>
+<div class="quick-actions" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px">
+<button class="btn primary" type="button" id="quickIncome">＋ Add income / deposit</button>
+<button class="btn" type="button" id="quickExpense">－ Add expense</button>
+</div>
+<div class="section-title">Monthly analytics</div><div class="two">
+<div class="card chartcard"><div class="label">SPENDING BY CATEGORY</div><div class="chart" id="categoryChart"></div><div class="legend" id="categoryLegend"></div></div>
+<div class="card chartcard"><div class="label">DEPOSITS VS WITHDRAWALS BY BANK</div><div class="chart" id="monthChart"></div><div class="legend"><span><i class="dot" style="background:#19b98a"></i>Deposits</span><span><i class="dot" style="background:#f06c9b"></i>Withdrawals</span></div></div></div>
+<div class="card chartcard" style="margin-top:13px"><div class="label">INCOME VS EXPENSES · LAST SIX MONTHS</div><div class="chart" id="trendChart"></div><div class="legend"><span><i class="dot" style="background:#21b8d5"></i>Income</span><span><i class="dot" style="background:#f1a43c"></i>Expenses</span></div></div>
+<div class="section-title">Year-end overview</div><div class="card"><div class="hero" style="margin:0"><div><h2 style="font-size:17px">Annual deposits & withdrawals</h2><p>Monthly activity, separated by bank.</p></div><select id="year" class="monthpick"></select></div><div class="two" style="margin-top:12px"><div><div class="label">SBI</div><div class="chart" id="sbiYear"></div></div><div><div class="label">HDFC</div><div class="chart" id="hdfcYear"></div></div></div><div class="chart" id="combinedYear"></div></div>
+<div class="section-title">Recent transactions</div><div class="card"><div class="tablewrap"><table class="table"><thead><tr><th>DATE</th><th>TYPE</th><th>ACCOUNT</th><th>DETAILS</th><th>AMOUNT</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+<div class="section-title">Monthly statement</div><div class="card" id="monthlyStatement"><div class="hero" style="margin:0"><div><h2 id="statementPeriod" style="font-size:17px">Monthly statement</h2><p>Selected month breakdown</p></div><button class="btn no-print" id="printMonth">Print / Save PDF</button></div><div class="grid" style="margin-top:13px"><div><div class="label">INCOME</div><div class="value green" id="stIncome">₹0</div></div><div><div class="label">EXPENSES</div><div class="value red" id="stExpense">₹0</div></div><div><div class="label">NET CASH FLOW</div><div class="value" id="stNet">₹0</div></div><div><div class="label">TRANSACTIONS</div><div class="value" id="stCount">0</div></div></div><h3 style="font-size:13px;margin:18px 0 4px">Bank movement</h3><div class="tablewrap"><table class="table"><thead><tr><th>ACCOUNT</th><th>DEPOSITS</th><th>WITHDRAWALS</th><th>NET MOVEMENT</th></tr></thead><tbody id="statementBanks"></tbody></table></div><h3 style="font-size:13px;margin:18px 0 4px">Category breakdown</h3><div class="tablewrap"><table class="table"><thead><tr><th>CATEGORY</th><th>COUNT</th><th>SPENT</th><th>SHARE</th></tr></thead><tbody id="statementCats"></tbody></table></div></div>
+</section>
+<section class="page" id="expensePage">
+<div class="hero"><div><h2>Record a transaction</h2><p>Add an expense, income or transfer. Changes update your dashboard instantly.</p></div></div>
+<div class="card formcard"><h3>New transaction</h3><p class="hint">Record money coming in as an income/deposit, money going out as an expense/withdrawal, or movement between your own accounts as a transfer.</p>
+<form id="txForm" class="formgrid">
+<div class="field"><label>TRANSACTION TYPE</label><select name="type" id="type"><option value="expense">Expense / withdrawal</option><option value="income">Income / deposit</option><option value="transfer">Transfer between own accounts</option></select></div>
+<div class="field"><label>AMOUNT (₹)</label><input name="amount" type="number" min=".01" step=".01" placeholder="0.00" required></div>
+<div class="field"><label>ACCOUNT</label><select name="account"><option>SBI</option><option>HDFC</option></select></div>
+<div class="field" id="toBox" style="display:none"><label>TRANSFER TO</label><select name="to"><option>HDFC</option><option>SBI</option></select></div>
+<div class="field"><label>CATEGORY / SOURCE</label><select name="category" id="category"></select></div>
+<div class="field"><label>DATE</label><input name="date" type="date" required></div>
+<div class="field"><label>PAYMENT METHOD</label><select name="payment"><option>UPI</option><option>Bank transfer</option><option>Debit card</option><option>Credit card</option><option>Cash</option><option>Auto-debit</option><option>Other</option></select></div>
+<div class="field wide"><label>NOTE</label><input name="note" placeholder="Optional description"></div>
+<div class="form-actions wide"><button class="btn primary" type="submit">＋ Save transaction</button><button class="btn" type="reset">Reset form</button></div>
+</form><div class="note">Transfers between SBI and HDFC are tracked in each bank's movement, but excluded from overall income and expenses.</div></div>
+<div class="section-title">Transaction history</div><div class="card"><div class="formgrid"><div class="field wide"><label>SEARCH</label><input id="search" placeholder="Search category, note or account"></div><div class="field"><label>FILTER</label><select id="filter"><option value="">All transactions</option><option value="expense">Expenses</option><option value="income">Income</option><option value="transfer">Transfers</option></select></div></div><div class="tablewrap"><table class="table"><thead><tr><th>DATE</th><th>TYPE</th><th>ACCOUNT</th><th>DETAILS</th><th>AMOUNT</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</section>
+
+<section class="page" id="planningPage">
+<div class="hero"><div><h2>Plan & insights</h2><p>Budgets, upcoming commitments, trends and a practical spending limit.</p></div><div class="monthrow"><label class="muted" for="planMonth">MONTH</label><input class="monthpick" type="month" id="planMonth"></div></div>
+<div class="grid">
+<div class="card metric accent"><div class="label">SAFE TO SPEND · THIS MONTH</div><div class="value" id="safeSpend">₹0</div><div class="sub" id="safeHint">After recorded expenses and upcoming recurring bills</div></div>
+<div class="card metric teal"><div class="label">PROJECTED MONTH-END SPEND</div><div class="value" id="projectedSpend">₹0</div><div class="sub" id="forecastHint">Based on current daily spending pace</div></div>
+<div class="card metric amber"><div class="label">BUDGET REMAINING</div><div class="value" id="budgetRemaining">₹0</div><div class="sub" id="budgetHint">Across your category budgets</div></div>
+<div class="card metric rose"><div class="label">UPCOMING RECURRING</div><div class="value" id="upcomingTotal">₹0</div><div class="sub" id="upcomingHint">Due in the next 30 days</div></div>
+</div>
+<div class="section-title">Monthly category budgets</div>
+<div class="card formcard">
+<p class="hint">Set a monthly limit for each spending category. Progress updates from recorded expenses in the selected month.</p>
+<form id="budgetForm" class="formgrid">
+<div class="field"><label>CATEGORY</label><select id="budgetCategory" name="category"></select></div>
+<div class="field"><label>MONTHLY LIMIT (₹)</label><input name="limit" type="number" min="1" step=".01" placeholder="e.g. 5000" required></div>
+<div class="field"><label>ACCOUNT SCOPE</label><select name="account"><option value="Both">Both accounts</option><option>SBI</option><option>HDFC</option></select></div>
+<div class="form-actions"><button class="btn primary">＋ Save budget</button></div>
+</form>
+<div id="budgetList" class="budget-list"></div>
+</div>
+<div class="section-title">Recurring expenses & reminders</div>
+<div class="card formcard">
+<p class="hint">Create a monthly, weekly or yearly reminder. Ledger does not silently deduct money: post a due item to create a real transaction.</p>
+<form id="recurringForm" class="formgrid">
+<div class="field"><label>DESCRIPTION</label><input name="name" placeholder="e.g. Internet bill" required></div>
+<div class="field"><label>AMOUNT (₹)</label><input name="amount" type="number" min=".01" step=".01" required></div>
+<div class="field"><label>CATEGORY</label><select name="category" id="recCategory"></select></div>
+<div class="field"><label>ACCOUNT</label><select name="account"><option>HDFC</option><option>SBI</option></select></div>
+<div class="field"><label>FREQUENCY</label><select name="frequency"><option value="monthly">Monthly</option><option value="weekly">Weekly</option><option value="yearly">Yearly</option></select></div>
+<div class="field"><label>NEXT DUE DATE</label><input name="nextDate" type="date" required></div>
+<div class="form-actions"><button class="btn primary">＋ Add reminder</button></div>
+</form>
+<div id="recurringList"></div>
+</div>
+<div class="section-title">Month-to-month comparison</div>
+<div class="two">
+<div class="card"><div class="label">SPENDING CHANGE VS PREVIOUS MONTH</div><div class="value" id="spendChange">—</div><div class="sub" id="spendCompareText">Select a month to compare.</div></div>
+<div class="card"><div class="label">INCOME CHANGE VS PREVIOUS MONTH</div><div class="value" id="incomeChange">—</div><div class="sub" id="incomeCompareText">Select a month to compare.</div></div>
+</div>
+<div class="card chartcard" style="margin-top:13px"><div class="label">CATEGORY SPEND · SELECTED MONTH VS PREVIOUS</div><div class="chart" id="compareChart"></div></div>
+<div class="section-title">Calendar & spending heatmap</div>
+<div class="card">
+<div class="hero" style="margin:0"><div><h2 id="calendarTitle" style="font-size:17px">Spending calendar</h2><p>Daily expense intensity. Select a day to inspect its transactions.</p></div><div class="legend"><span><i class="dot" style="background:#dbeafe"></i>Low</span><span><i class="dot" style="background:#22c55e"></i>High</span></div></div>
+<div id="calendar" class="calendar"></div><div id="calendarDetail" class="note">Choose a date to see its recorded expenses.</div>
+</div>
+</section>
+
+<section class="page" id="achievementsPage">
+ <div class="hero"><div><h2>Your achievements</h2><p>Small wins, tracked over time. Your milestones are stored privately on this device.</p></div></div>
+ <div class="grid">
+  <div class="card metric accent"><div class="label">ACHIEVEMENTS UNLOCKED</div><div class="value" id="achievementCount">0</div><div class="sub">Milestones you've reached</div></div>
+  <div class="card metric teal"><div class="label">NEXT BALANCE MILESTONE</div><div class="value" id="nextMilestone">₹10,000</div><div class="sub" id="milestoneProgressText">Your next target</div></div>
+ </div>
+ <div class="section-title">Balance milestones</div>
+ <div class="card formcard"><p class="hint">Milestones use your combined SBI + HDFC balance. A target shows Unlocked only when your recorded combined balance reaches it. Add your own targets; Ledger celebrates each target only once.</p>
+  <form id="milestoneForm" class="formgrid">
+   <div class="field"><label>NEW BALANCE TARGET (₹)</label><input name="target" type="number" min="1" step="1" placeholder="e.g. 300000" required></div>
+   <div class="form-actions"><button class="btn primary">＋ Add milestone</button></div>
+  </form>
+  <div id="milestoneList" class="milestone-list"></div>
+ </div>
+ <div class="section-title">Achievement collection</div>
+ <div class="achievement-grid" id="achievementGrid"></div>
+</section>
+
+<section class="page" id="goalsPage">
+ <div class="hero"><div><h2>My goals</h2><p>Set personal targets, track progress and celebrate when you finish.</p></div></div>
+ <div class="grid">
+  <div class="card metric accent"><div class="label">ACTIVE GOALS</div><div class="value" id="activeGoalCount">0</div><div class="sub">Things you're working towards</div></div>
+  <div class="card metric teal"><div class="label">COMPLETED GOALS</div><div class="value" id="completedGoalCount">0</div><div class="sub">Personal wins so far</div></div>
+ </div>
+ <div class="section-title">Add a goal</div>
+ <div class="card formcard"><form id="goalForm" class="formgrid">
+  <div class="field wide"><label>GOAL TITLE</label><input name="title" maxlength="90" placeholder="e.g. Build my WFH setup" required></div>
+  <div class="field wide"><label>DESCRIPTION (OPTIONAL)</label><input name="description" maxlength="220" placeholder="What does completing this goal mean?"></div>
+  <div class="field"><label>TARGET DATE (OPTIONAL)</label><input name="targetDate" type="date"></div>
+  <div class="field"><label>NUMBER OF STEPS (OPTIONAL)</label><input name="target" type="number" min="1" max="1000" step="1" value="1" required></div>
+  <div class="form-actions"><button class="btn primary" type="submit">＋ Add goal</button></div>
+ </form><p class="hint" style="margin:12px 0 0">For goals like buying two watches, set the number of steps to 2. For a one-off goal, leave it at 1.</p></div>
+ <div class="section-title">In progress</div><div class="goal-grid" id="activeGoals"></div>
+ <div class="section-title">Completed goals</div><div class="goal-grid" id="completedGoals"></div>
+</section>
+<section class="page" id="accountsPage">
+<div class="hero"><div><h2>Balances & settings</h2><p>Update the real-world bank balances or correct your starting figures.</p></div></div>
+<div class="card formcard"><h3>Update overall bank balances</h3><p class="hint">Enter the balances currently shown by your banks. This resets the baseline from the date selected below; existing transaction history is retained but earlier transactions won't be reapplied.</p><form id="openForm" class="formgrid"><div class="field"><label>SBI CURRENT BALANCE (₹)</label><input name="SBI" type="number" min="0" step=".01" required></div><div class="field"><label>HDFC CURRENT BALANCE (₹)</label><input name="HDFC" type="number" min="0" step=".01" required></div><div class="field"><label>BASELINE DATE</label><input name="date" type="date" required></div><div class="form-actions"><button class="btn primary">Update balances</button></div></form></div>
+<div class="card formcard" style="margin-top:13px"><h3>Correct a transaction</h3><p class="hint">To correct an expense or deposit, open Add expense and delete the incorrect entry, then add the corrected transaction.</p><button class="btn" id="goExpense">Open transaction page</button></div>
+<div class="card formcard" style="margin-top:13px"><h3>Clear all app data</h3><p class="hint">Permanently removes all transactions and saved bank balances from this browser. Export a backup first if you may need the records later.</p><button class="btn danger" id="clearBtn">Clear everything</button></div>
+</section>
+</main>
+<button class="float" id="quickAdd">＋ Add expense</button><div class="toast" id="toast"></div>
+<div class="celebration" id="celebration" aria-hidden="true">
+  <div class="confetti" id="confetti"></div>
+  <div class="celebrate-card">
+    <button class="celebrate-close" id="closeCelebration" type="button" aria-label="Close">×</button>
+    <div class="trophy">🏆</div>
+    <div class="eyebrow">LEDGER ACHIEVEMENT</div>
+    <h2 id="celebrateTitle">Milestone unlocked!</h2>
+    <p id="celebrateText">You reached a new milestone.</p>
+    <button class="btn primary" id="celebrateDone" type="button">Continue</button>
+  </div>
+</div>
+
+<div class="security-gate" id="securityGate" role="dialog" aria-modal="true" aria-labelledby="securityTitle">
+ <div class="security-panel">
+  <div class="security-brand"><div class="security-logo">L</div><div>LEDGER<small>PRIVATE LOCAL VAULT</small></div></div>
+  <div class="security-symbol">🔐</div>
+  <h2 id="securityTitle">Secure Ledger</h2>
+  <p id="securityMessage">Set up your private Ledger vault.</p>
+  <input id="securityPass" type="password" inputmode="numeric" autocomplete="off" placeholder="4–8 digit PIN" maxlength="8">
+  <input id="securityConfirm" type="password" inputmode="numeric" autocomplete="off" placeholder="Confirm PIN" maxlength="8" style="display:none">
+  <input id="securityRecovery" type="password" inputmode="numeric" autocomplete="off" placeholder="12-digit recovery PIN" maxlength="12" style="display:none">
+  <input id="securityLegacyPass" type="password" autocomplete="current-password" placeholder="Your previous V12 passphrase" style="display:none">
+  <input id="securityNewPin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="New 4–8 digit PIN" maxlength="8" style="display:none">
+  <input id="securityNewConfirm" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Confirm new PIN" maxlength="8" style="display:none">
+  <div id="securityRecoveryReveal" style="display:none;text-align:left;margin:12px 0;padding:13px;border:1px solid #53628a;border-radius:12px;background:#0a1224">
+   <b style="font-size:12px">Your one-time recovery PIN</b><div id="securityRecoveryCode" style="font-size:23px;letter-spacing:3px;text-align:center;padding:12px 0;font-weight:800;user-select:all"></div>
+   <p style="font-size:11px;margin:0">Write this down and store it somewhere private outside this browser. It cannot be shown again.</p>
+   <label style="display:flex;gap:8px;align-items:flex-start;font-size:11px;margin-top:12px"><input id="securityRecoveryAck" type="checkbox" style="width:auto;margin:0"> I have safely saved my recovery PIN.</label>
+  </div>
+  <div class="security-error" id="securityError" aria-live="polite"></div>
+  <button class="btn primary security-submit" id="securitySubmit" type="button">Continue</button>
+  <button class="btn security-submit" id="securityRecoverBtn" type="button" style="display:none">Use recovery PIN</button>
+  <button class="btn security-submit" id="securityBackBtn" type="button" style="display:none">Back to PIN</button>
+  <p class="security-note">Your data is encrypted in this browser. If both PINs are lost, the data cannot be recovered.</p>
+ </div>
+</div>
+
+<div class="unlock-skeleton" id="unlockSkeleton" aria-hidden="true">
+ <div class="skeleton-wrap">
+  <div class="skeleton-top"><div class="skeleton-brand skeleton-shape"></div><div class="skeleton-actions"><i class="skeleton-shape"></i><i class="skeleton-shape"></i><i class="skeleton-shape"></i></div></div>
+  <div class="skeleton-heading skeleton-shape"></div><div class="skeleton-line skeleton-shape"></div>
+  <div class="skeleton-grid"><div class="skeleton-card skeleton-shape"></div><div class="skeleton-card skeleton-shape"></div><div class="skeleton-card skeleton-shape"></div><div class="skeleton-card skeleton-shape"></div></div>
+  <div class="skeleton-chart skeleton-shape"></div>
+ </div>
+</div>
+
+<script>
+// ============================================================
+// 1. APP STATE AND SMALL HELPERS
+// ============================================================
+const $=id=>document.getElementById(id),KEY='ledger-multibank-v4',PREF='ledger-theme-v2';
+
+const fresh=()=>({accounts:{SBI:{opening:0,date:new Date().toISOString().slice(0,10)},HDFC:{opening:0,date:new Date().toISOString().slice(0,10)}},transactions:[],budgets:{},recurring:[]});
+
+let db=null;
+
+const normalizeDB=x=>{
+ if(!x||typeof x!=='object'||!x.accounts||!Array.isArray(x.transactions))throw new Error('Invalid Ledger data');
+
+ x.transactions=x.transactions.filter(t=>t.type!=='investment');
+
+ x.budgets=x.budgets||{};
+x.recurring=Array.isArray(x.recurring)?x.recurring:[];
+
+ x.goals=Array.isArray(x.goals)?x.goals:[];
+
+ x.achievements=x.achievements||{unlocked:[],milestones:[10000,25000,50000,100000,200000]};
+
+ return x;
+
+};
+
+let month=new Date().toISOString().slice(0,7),toastTimer;
+
+const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+
+const sum=a=>a.reduce((s,x)=>s+(+x.amount||0),0);
+
+let save=()=>{
+ if(!db||!ledgerCryptoKey){toast('Unlock Ledger before making changes.');
+return false}
+ checkAchievements(true);
+
+ const snapshot=JSON.stringify(db);
+
+ ledgerWriteChain=ledgerWriteChain.then(async()=>{
+  const envelope=await encryptLedgerPayload(snapshot,ledgerCryptoKey,ledgerKdfSalt);
+  localStorage.setItem(KEY,JSON.stringify(envelope));
+  if(localStorage.getItem(KEY)!==JSON.stringify(envelope))throw new Error('Encrypted storage verification failed');
+ }).catch(err=>{console.error('Encrypted Ledger save failed:',err);toast('ENCRYPTED SAVE FAILED. Export a backup and check browser storage.');});
+
+ try{renderAll();
+renderPlanning();
+renderAchievements();
+renderGoals()}catch(err){console.error('Ledger display refresh failed:',err)}
+ return true;
+
+};
+
+// ============================================================
+// 2. NAVIGATION AND NOTIFICATIONS
+// ============================================================
+function toast(s){$('toast').textContent=s;
+$('toast').classList.add('show');
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function showPage(id){if(id==='planningPage'){$('planMonth').value=month;
+renderPlanning()}if(id==='achievementsPage')renderAchievements();
+if(id==='goalsPage')renderGoals();
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+$('quickAdd').style.display=id==='expensePage'?'none':'block';
+window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$('quickAdd').onclick=$('goExpense').onclick=()=>showPage('expensePage');
+
+$('quickIncome').onclick=()=>{showPage('expensePage');
+$('type').value='income';
+setCats();
+$('txForm').elements.amount.focus()};
+
+$('quickExpense').onclick=()=>{showPage('expensePage');
+$('type').value='expense';
+setCats();
+$('txForm').elements.amount.focus()};
+
+// ============================================================
+// 3. ACCOUNT BALANCES AND DASHBOARD CALCULATIONS
+// ============================================================
+function monthTx(){return db.transactions.filter(t=>String(t.date||'').startsWith(month))}
+function accountBalance(ac){let a=db.accounts[ac]||{opening:0,date:'9999-99-99'};
+return +a.opening+sum(db.transactions.filter(t=>t.date>=a.date&&((t.account===ac&&['income'].includes(t.type))||(t.account===ac&&['expense'].includes(t.type))||(t.type==='transfer'&&t.account===ac)||(t.type==='transfer'&&t.to===ac))).map(t=>({amount:(t.type==='income'||(t.type==='transfer'&&t.to===ac))?t.amount:-t.amount})))}
+function groups(items){let m={};
+items.forEach(t=>m[t.category||'Other']=(m[t.category||'Other']||0)+t.amount);
+return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+const palette=['#6c63f5','#20b8d2','#f06c9b','#f1a43c','#22aa83','#9b72d1','#75a84b','#e46d58'];
+
+function bars(el,labels,series){let max=Math.max(1,...series.flatMap(s=>s.v)),W=720,H=230,left=34,right=12,base=185,top=18,step=(W-left-right)/labels.length,groupW=Math.min(48,step*.68),barW=Math.min(18,groupW/series.length-3);
+let svg=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+[0,.25,.5,.75,1].forEach(p=>{let y=base-p*(base-top);svg+=`<path d="M${left} ${y}H${W-right}" stroke="var(--line)" stroke-dasharray="3 5"/><text x="${left-7}" y="${y+3}" text-anchor="end" font-size="9" fill="var(--muted)">${Math.round(max*p/1000)}k</text>`});
+labels.forEach((l,i)=>{let sx=left+i*step+(step-groupW)/2;series.forEach((s,j)=>{let v=s.v[i]||0,h=v/max*(base-top),x=sx+j*(barW+4),y=base-h,c=s.c;svg+=`<g class="bar3d"><rect x="${x+3}" y="${y-4}" width="${barW}" height="${h}" rx="3" fill="${c}" opacity=".35"/><rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${c}"><title>${s.n} ${l}: ${money(v)}</title></rect></g>`}) ;svg+=`<text x="${left+i*step+step/2}" y="207" text-anchor="middle" font-size="10" fill="var(--muted)">${l}</text>`});
+$(''+el).innerHTML=svg+'</svg>'}
+function donut(items){let total=sum(items.map(x=>({amount:x[1]})));
+if(!total){$('categoryChart').innerHTML='<div class="empty">No expenses recorded for this month.</div>';
+$('categoryLegend').innerHTML='';
+return}let off=0,circ=2*Math.PI*72;
+let slices=items.map(([k,v],i)=>{let len=v/total*circ,part=`<circle cx="110" cy="110" r="72" fill="none" stroke="${palette[i%palette.length]}" stroke-width="25" stroke-dasharray="${len} ${circ-len}" stroke-dashoffset="${-off}" transform="rotate(-90 110 110)"><title>${k}: ${money(v)}</title></circle>`;off+=len;return part}).join('');
+$('categoryChart').innerHTML=`<svg viewBox="0 0 220 220"><defs><filter id="ds"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-opacity=".2"/></filter></defs><g filter="url(#ds)">${slices}</g><text x="110" y="107" text-anchor="middle" font-size="15" font-weight="800" fill="var(--text)">${money(total)}</text><text x="110" y="124" text-anchor="middle" font-size="9" fill="var(--muted)">SPENT</text></svg>`;
+$('categoryLegend').innerHTML=items.map(([k,v],i)=>`<span><i class="dot" style="background:${palette[i%palette.length]}"></i>${k} · ${money(v)}</span>`).join('')}
+function yearly(){let y=+$('year').value,tx=db.transactions.filter(t=>+t.date.slice(0,4)===y),labs=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function series(ac){return[{n:'Deposits',c:'#20b98a',v:labs.map((_,i)=>sum(tx.filter(t=>+t.date.slice(5,7)===i+1&&((t.type==='income'&&t.account===ac)||(t.type==='transfer'&&t.to===ac)))))},{n:'Withdrawals',c:'#f06c9b',v:labs.map((_,i)=>sum(tx.filter(t=>+t.date.slice(5,7)===i+1&&((t.type==='expense'&&t.account===ac)||(t.type==='transfer'&&t.account===ac)))))}]}bars('sbiYear',labs,series('SBI'));
+bars('hdfcYear',labs,series('HDFC'));
+bars('combinedYear',labs,[{n:'Deposits',c:'#21b8d5',v:labs.map((_,i)=>sum(tx.filter(t=>+t.date.slice(5,7)===i+1&&t.type==='income')))},{n:'Expenses',c:'#f1a43c',v:labs.map((_,i)=>sum(tx.filter(t=>+t.date.slice(5,7)===i+1&&t.type==='expense')))}])}
+function monthlyStatement(){let tx=monthTx().slice().sort((a,b)=>a.date.localeCompare(b.date)),inc=tx.filter(t=>t.type==='income'),exp=tx.filter(t=>t.type==='expense'),net=sum(inc)-sum(exp);
+$('statementPeriod').textContent=new Date(month+'-01T12:00:00').toLocaleString('en',{month:'long',year:'numeric'})+' statement';
+$('stIncome').textContent=money(sum(inc));
+$('stExpense').textContent=money(sum(exp));
+$('stNet').textContent=money(net);
+$('stNet').className='value '+(net<0?'red':'green');
+$('stCount').textContent=tx.length;
+$('statementBanks').innerHTML=['SBI','HDFC'].map(ac=>{let dep=sum(tx.filter(t=>(t.type==='income'&&t.account===ac)||(t.type==='transfer'&&t.to===ac))),wd=sum(tx.filter(t=>(t.type==='expense'&&t.account===ac)||(t.type==='transfer'&&t.account===ac)));return `<tr><td>${ac}</td><td class="green">${money(dep)}</td><td class="red">${money(wd)}</td><td>${money(dep-wd)}</td></tr>`}).join('');
+let cats=groups(exp),total=sum(exp);
+$('statementCats').innerHTML=cats.map(([c,v])=>`<tr><td>${c}</td><td>${exp.filter(t=>t.category===c).length}</td><td>${money(v)}</td><td>${total?(v/total*100).toFixed(1)+'%':'0%'}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No expenses recorded.</td></tr>'}
+function renderAll(){let a=monthTx(),inc=a.filter(t=>t.type==='income'),exp=a.filter(t=>t.type==='expense');
+$('period')?.textContent;
+ $('bankTotal').textContent=money(accountBalance('SBI')+accountBalance('HDFC'));
+$('sbi').textContent=money(accountBalance('SBI'));
+$('hdfc').textContent=money(accountBalance('HDFC'));
+$('income').textContent=money(sum(inc));
+$('expenses').textContent=money(sum(exp));
+$('net').textContent=money(sum(inc)-sum(exp));
+$('txCount').textContent=a.length;
+let days=new Date(+month.slice(0,4),+month.slice(5,7),0).getDate();
+$('dailyAvg').textContent=money(sum(exp)/days);
+['SBI','HDFC'].forEach(ac=>{let dep=sum(a.filter(t=>(t.type==='income'&&t.account===ac)||(t.type==='transfer'&&t.to===ac))),wd=sum(a.filter(t=>(t.type==='expense'&&t.account===ac)||(t.type==='transfer'&&t.account===ac)));$(ac.toLowerCase()+'Flow').textContent=`Deposits ${money(dep)} · Withdrawals ${money(wd)}`});
+donut(groups(exp));
+bars('monthChart',['SBI','HDFC'],[{n:'Deposits',c:'#20b98a',v:['SBI','HDFC'].map(ac=>sum(a.filter(t=>(t.type==='income'&&t.account===ac)||(t.type==='transfer'&&t.to===ac))))},{n:'Withdrawals',c:'#f06c9b',v:['SBI','HDFC'].map(ac=>sum(a.filter(t=>(t.type==='expense'&&t.account===ac)||(t.type==='transfer'&&t.account===ac))))}]);
+let ms=Array.from({length:6},(_,i)=>{let d=new Date(month+'-01T12:00:00');d.setMonth(d.getMonth()-5+i);return d.toISOString().slice(0,7)});
+bars('trendChart',ms.map(x=>new Date(x+'-01T12:00:00').toLocaleString('en',{month:'short'})),[{n:'Income',c:'#21b8d5',v:ms.map(m=>sum(db.transactions.filter(t=>t.date.startsWith(m)&&t.type==='income')))},{n:'Expenses',c:'#f1a43c',v:ms.map(m=>sum(db.transactions.filter(t=>t.date.startsWith(m)&&t.type==='expense')))}]);
+let q=$('search').value.toLowerCase(),ft=$('filter').value,sorted=db.transactions.slice().sort((x,y)=>y.date.localeCompare(x.date));
+let rows=sorted.filter(t=>(!ft||t.type===ft)&&(`${t.note||''} ${t.category||''} ${t.account||''}`.toLowerCase().includes(q)));
+$('rows').innerHTML=rows.map(t=>`<tr><td>${t.date}</td><td><span class="pill">${t.type}</span></td><td>${t.account}${t.to?' → '+t.to:''}</td><td>${t.category||''} ${t.note||''}</td><td>${money(t.amount)}</td><td><button class="btn danger" onclick="delTx('${t.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No transactions found.</td></tr>';
+$('recentRows').innerHTML=sorted.slice(0,6).map(t=>`<tr><td>${t.date}</td><td><span class="pill">${t.type}</span></td><td>${t.account}${t.to?' → '+t.to:''}</td><td>${t.category||''} ${t.note||''}</td><td>${money(t.amount)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No transactions yet. Add your first expense.</td></tr>';
+monthlyStatement();
+yearly()}
+window.delTx=id=>{if(confirm('Delete this transaction?')){db.transactions=db.transactions.filter(t=>String(t.id)!==String(id));
+save();
+toast('Transaction deleted')}};
+
+// ============================================================
+// 4. TRANSACTION FORM AND ACCOUNT SETTINGS
+// ============================================================
+function setCats(){let type=$('type').value,opts=type==='income'?['Salary','Coaching fees','Business','Interest','Refund','Other income']:type==='transfer'?['Own account transfer']:['Food','Groceries','Transport','Bills & utilities','Shopping','Education','Health','Entertainment','Travel','Rent','Subscriptions','Family','Other'];
+$('category').innerHTML=opts.map(x=>`<option>${x}</option>`).join('');
+$('toBox').style.display=type==='transfer'?'grid':'none'}
+$('type').onchange=setCats;
+setCats();
+$('txForm').elements.date.value=new Date().toISOString().slice(0,10);
+
+$('txForm').onsubmit=e=>{e.preventDefault();
+let f=new FormData(e.currentTarget),amount=+f.get('amount'),type=f.get('type'),account=f.get('account'),to=f.get('to');
+if(!(amount>0))return toast('Enter a valid amount');
+if(type==='transfer'&&account===to)return toast('Choose a different destination account');
+db.transactions.push({id:Date.now()+Math.random(),type,amount,account,to:type==='transfer'?to:'',category:f.get('category'),date:f.get('date'),payment:f.get('payment'),note:f.get('note')});
+e.currentTarget.reset();
+setCats();
+e.currentTarget.elements.date.value=new Date().toISOString().slice(0,10);
+save();
+toast(type==='expense'?'Expense added · dashboard updated':type==='income'?'Income added · dashboard updated':'Transfer saved · balances updated');
+showPage('dashboardPage')};
+
+$('openForm').elements.date.value=new Date().toISOString().slice(0,10);
+$('openForm').onsubmit=e=>{e.preventDefault();
+let f=new FormData(e.currentTarget),date=f.get('date');
+['SBI','HDFC'].forEach(ac=>db.accounts[ac]={opening:Math.max(0,+f.get(ac)||0),date});
+
+if(save()) toast('Overall balances updated')};
+
+$('month').value=month;
+$('month').onchange=e=>{month=e.target.value;
+renderAll()};
+$('search').oninput=$('filter').onchange=renderAll;
+
+$('year').innerHTML=Array.from({length:10},(_,i)=>`<option>${new Date().getFullYear()-i}</option>`).join('');
+$('year').onchange=yearly;
+
+$('themeBtn').onclick=()=>{let dark=document.documentElement.dataset.theme==='dark';
+localStorage.setItem(PREF,dark?'light':'dark');
+applyTheme()};
+function applyTheme(){let t=localStorage.getItem(PREF)||'system';
+document.documentElement.dataset.theme=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light'}applyTheme();
+
+$('backupBtn').onclick=()=>{try{if(!db||!ledgerCryptoKey)return toast('Unlock Ledger first');
+const envelope=JSON.parse(localStorage.getItem(KEY));
+download(JSON.stringify(envelope,null,2),'ledger-encrypted-backup-v13.json','application/json');
+toast('Encrypted vault backup exported')}catch(err){console.error(err);
+toast('Could not create encrypted backup')}};
+
+$('restoreBtn').onclick=()=>$('backupFile').click();
+
+$('backupFile').onchange=async e=>{try{const file=e.target.files[0];
+if(!file)return;
+const backup=JSON.parse(await file.text());
+let x;
+if(isV13(backup)){const pin=prompt('Enter the backup Ledger PIN to unlock this encrypted backup:');
+if(pin===null)return;
+const key=await unwrapVaultKey(backup.pinWrap,pin);
+x=await decryptVault(backup.data,key)}else if(backup.accounts&&Array.isArray(backup.transactions)){if(!confirm('This is an unencrypted legacy backup. Import and encrypt it with the current Ledger vault key?'))return;
+x=normalizeDB(backup)}else throw Error('Unsupported backup format');
+if(confirm('Replace all current Ledger data with this backup?')){db=x;
+await persistVault();
+renderAll();
+renderAchievements();
+renderGoals();
+toast('Backup restored and encrypted')}}catch(err){console.error(err);
+toast('Backup restore failed: incorrect PIN or invalid file')}finally{e.target.value=''}};
+
+$('csvBtn').onclick=()=>download(['date,type,account,to,amount,category,note',...db.transactions.map(t=>[t.date,t.type,t.account,t.to,t.amount,t.category,t.note].map(x=>'"'+String(x||'').replaceAll('"','""')+'"').join(','))].join('\n'),'ledger-transactions.csv','text/csv');
+
+function download(s,n,t){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([s],{type:t}));
+a.href=u;
+a.download=n;
+a.click();
+setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('clearBtn').onclick=()=>{if(confirm('This will permanently delete ALL Ledger data in this browser, including both bank balances and every transaction. Have you exported a backup?')){localStorage.removeItem(KEY);
+location.reload()}};
+
+$('printMonth').onclick=()=>window.print();
+
+const expenseCats=['Food','Groceries','Transport','Bills & utilities','Shopping','Education','Health','Entertainment','Travel','Rent','Subscriptions','Family','Other'];
+
+function monthKey(d){return d.slice(0,7)}
+function monthTxFor(m){return db.transactions.filter(t=>t.date&&t.date.startsWith(m))}
+function prevMonth(m){let d=new Date(m+'-01T12:00:00');
+d.setMonth(d.getMonth()-1);
+return d.toISOString().slice(0,7)}
+function budgetKey(m,c,a){return `${m}|${c}|${a}`}
+// ============================================================
+// 5. BUDGETS, RECURRING ITEMS AND CALENDAR PLANNING
+// ============================================================
+function renderPlanning(){
+ const m=$('planMonth').value||month,prev=prevMonth(m),tx=monthTxFor(m),prevTx=monthTxFor(prev),ex=tx.filter(t=>t.type==='expense'),pex=prevTx.filter(t=>t.type==='expense');
+
+ const spent=sum(ex),prevSpent=sum(pex),inc=sum(tx.filter(t=>t.type==='income')),prevInc=sum(prevTx.filter(t=>t.type==='income'));
+
+ const [yy,mm]=m.split('-').map(Number),days=new Date(yy,mm,0).getDate(),elapsed=Math.min(days,Math.max(1,new Date().getMonth()+1===mm&&new Date().getFullYear()===yy?new Date().getDate():days)),remaining=Math.max(0,days-elapsed);
+
+ const pace=spent/elapsed,projected=pace*days;
+
+ const upcoming=db.recurring.filter(r=>r.nextDate>=new Date().toISOString().slice(0,10)&&r.nextDate<=new Date(Date.now()+30*86400000).toISOString().slice(0,10));
+
+ const up=sum(upcoming);
+
+ const allBudgets=Object.entries(db.budgets).filter(([k])=>k.startsWith(m+'|'));
+
+ const budgetTotal=allBudgets.reduce((s,[,b])=>s+(+b.limit||0),0);
+
+ const budgetUsed=allBudgets.reduce((s,[k,b])=>{let [bm,c,a]=k.split('|');return s+sum(ex.filter(t=>t.category===c&&(a==='Both'||t.account===a)))},0);
+
+ const balance=accountBalance('SBI')+accountBalance('HDFC');
+
+ const safe=Math.max(0,(balance-up)/Math.max(1,remaining||1));
+
+ $('safeSpend').textContent=money(safe);
+$('safeHint').textContent=`Daily guide for ${remaining} remaining days, after ${money(up)} due bills`;
+
+ $('projectedSpend').textContent=money(projected);
+$('forecastHint').textContent=`At ${money(pace)} per day · actual so far ${money(spent)}`;
+
+ $('budgetRemaining').textContent=money(budgetTotal-budgetUsed);
+$('budgetHint').textContent=allBudgets.length?`${money(budgetUsed)} used of ${money(budgetTotal)} · ${allBudgets.length} budgets`:'No budgets set for this month';
+
+ $('upcomingTotal').textContent=money(up);
+$('upcomingHint').textContent=`${upcoming.length} reminder(s) due in next 30 days`;
+
+ const budgetRows=allBudgets.map(([k,b])=>{let [bm,c,a]=k.split('|'),v=sum(ex.filter(t=>t.category===c&&(a==='Both'||t.account===a))),p=+b.limit?Math.min(100,v/+b.limit*100):0;return `<div class="budget-row"><div class="budget-head"><span>${c} · ${a}</span><span>${money(v)} / ${money(b.limit)}</span></div><div class="track ${v>b.limit?'over':''}"><span style="width:${Math.min(100,p)}%"></span></div><div class="budget-meta"><span>${p.toFixed(0)}% used</span><span>${money(Math.max(0,b.limit-v))} left <button class="btn danger" style="padding:3px 8px;margin-left:8px" onclick="removeBudget('${k.replaceAll("'","\\'")}')">Remove</button></span></div></div>`}).join('');
+
+ $('budgetList').innerHTML=budgetRows||'<div class="empty">No budgets for this month yet.</div>';
+
+ const recs=db.recurring.slice().sort((a,b)=>a.nextDate.localeCompare(b.nextDate));
+
+ $('recurringList').innerHTML=recs.map(r=>{let due=r.nextDate<=new Date().toISOString().slice(0,10);return `<div class="rec-item"><div><b>${r.name}</b> · ${money(r.amount)}<div class="muted">${r.category} · ${r.account} · ${r.frequency} · due ${r.nextDate}</div></div><div class="rec-actions">${due?`<button class="btn primary" onclick="postRecurring('${r.id}')">Post expense</button>`:''}<button class="btn danger" onclick="removeRecurring('${r.id}')">Remove</button></div></div>`}).join('')||'<div class="empty">No recurring reminders yet.</div>';
+
+ const pct=(now,old)=>old===0?(now===0?'0%':'New'):((now-old)/old*100>=0?'+':'')+((now-old)/old*100).toFixed(1)+'%';
+
+ $('spendChange').textContent=pct(spent,prevSpent);
+$('spendChange').className='value '+(spent>prevSpent?'red':'green');
+$('spendCompareText').textContent=`${money(spent)} this month vs ${money(prevSpent)} previous month`;
+
+ $('incomeChange').textContent=pct(inc,prevInc);
+$('incomeChange').className='value '+(inc>=prevInc?'green':'red');
+$('incomeCompareText').textContent=`${money(inc)} this month vs ${money(prevInc)} previous month`;
+
+ const cats=[...new Set([...expenseCats,...ex.map(t=>t.category),...pex.map(t=>t.category)])].map(c=>({c,a:sum(ex.filter(t=>t.category===c)),b:sum(pex.filter(t=>t.category===c))})).filter(x=>x.a||x.b).sort((a,b)=>b.a-a.a).slice(0,7);
+
+ bars('compareChart',cats.map(x=>x.c),[{n:'Selected',c:'#655cf6',v:cats.map(x=>x.a)},{n:'Previous',c:'#21b8d5',v:cats.map(x=>x.b)}]);
+
+ renderCalendar(m,ex);
+
+}
+function renderCalendar(m,ex){
+ const [y,mo]=m.split('-').map(Number),first=new Date(y,mo-1,1).getDay(),days=new Date(y,mo,0).getDate();
+
+ $('calendarTitle').textContent=new Date(y,mo-1,1).toLocaleString('en',{month:'long',year:'numeric'})+' · spending heatmap';
+
+ const totals=Array.from({length:days},(_,i)=>sum(ex.filter(t=>+t.date.slice(8,10)===i+1))),max=Math.max(1,...totals);
+
+ let html=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="cal-head">${x}</div>`).join('');
+
+ for(let i=0;i<first;i++)html+='<div class="cal-day blank"></div>';
+
+ for(let i=1;i<=days;i++){let v=totals[i-1],heat=Math.round(v/max*82),date=`${m}-${String(i).padStart(2,'0')}`;
+html+=`<button class="cal-day ${v?'has-spend':''}" style="--heat:${heat}%" onclick="showCalendarDay('${date}',this)">${i}<small>${v?money(v):'—'}</small></button>`}
+ $('calendar').innerHTML=html;
+
+ $('calendarDetail').textContent='Choose a date to see its recorded expenses.';
+
+}
+window.showCalendarDay=(date,el)=>{document.querySelectorAll('.cal-day.selected').forEach(x=>x.classList.remove('selected'));
+el.classList.add('selected');
+let tx=db.transactions.filter(t=>t.date===date&&t.type==='expense');
+$('calendarDetail').textContent=tx.length?`${date}: ${money(sum(tx))} · `+tx.map(t=>`${t.category} (${money(t.amount)})${t.note?' — '+t.note:''}`).join(' | '):`${date}: No expenses recorded.`};
+
+window.removeBudget=k=>{delete db.budgets[k];
+save();
+toast('Budget removed')};
+
+window.removeRecurring=id=>{db.recurring=db.recurring.filter(r=>String(r.id)!==String(id));
+save();
+toast('Reminder removed')};
+
+window.postRecurring=id=>{let r=db.recurring.find(x=>String(x.id)===String(id));
+if(!r)return;
+db.transactions.push({id:Date.now()+Math.random(),type:'expense',amount:+r.amount,account:r.account,category:r.category,date:r.nextDate,payment:'Auto-debit',note:`Recurring: ${r.name}`});
+let d=new Date(r.nextDate+'T12:00:00');
+if(r.frequency==='weekly')d.setDate(d.getDate()+7);
+else if(r.frequency==='yearly')d.setFullYear(d.getFullYear()+1);
+else d.setMonth(d.getMonth()+1);
+r.nextDate=d.toISOString().slice(0,10);
+save();
+toast('Recurring expense posted')};
+
+$('budgetCategory').innerHTML=expenseCats.map(c=>`<option>${c}</option>`).join('');
+
+$('recCategory').innerHTML=expenseCats.map(c=>`<option>${c}</option>`).join('');
+
+$('planMonth').value=month;
+
+$('planMonth').onchange=()=>renderPlanning();
+
+$('budgetForm').onsubmit=e=>{e.preventDefault();
+let f=new FormData(e.currentTarget),m=$('planMonth').value||month,k=budgetKey(m,f.get('category'),f.get('account'));
+db.budgets[k]={limit:+f.get('limit')};
+save();
+toast('Monthly budget saved')};
+
+$('recurringForm').elements.nextDate.value=new Date().toISOString().slice(0,10);
+
+$('recurringForm').onsubmit=e=>{e.preventDefault();
+let f=new FormData(e.currentTarget);
+db.recurring.push({id:String(Date.now()),name:f.get('name'),amount:+f.get('amount'),category:f.get('category'),account:f.get('account'),frequency:f.get('frequency'),nextDate:f.get('nextDate')});
+e.currentTarget.reset();
+e.currentTarget.elements.nextDate.value=new Date().toISOString().slice(0,10);
+save();
+toast('Recurring reminder added')};
+
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+// ============================================================
+// 6. PERSONAL GOALS
+// ============================================================
+function renderGoals(){
+ db.goals=Array.isArray(db.goals)?db.goals:[];
+ const active=db.goals.filter(g=>!g.completed),done=db.goals.filter(g=>g.completed);
+ $('activeGoalCount').textContent=active.length;$('completedGoalCount').textContent=done.length;
+ const card=g=>{const target=Math.max(1,Number(g.target)||1),progress=Math.min(target,Math.max(0,Number(g.progress)||0)),pct=Math.round(progress/target*100),date=g.targetDate?new Date(g.targetDate+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'No target date';return `<article class="goal-card ${g.completed?'done':''}"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><h3>${escapeHTML(g.title)}</h3><div class="goal-meta">${g.completed?'Completed · '+escapeHTML(g.completedAt||''): 'Target · '+escapeHTML(date)}</div></div>${g.completed?'<span class="goal-done-mark">✓</span>':''}</div>${g.description?`<p>${escapeHTML(g.description)}</p>`:''}<div class="goal-progress"><span style="width:${pct}%"></span></div><div class="goal-meta">${progress} / ${target} steps · ${pct}%</div>${g.completed?`<div class="goal-actions"><button class="btn danger" type="button" onclick="deleteGoal('${g.id}')">Delete completed goal</button></div>`:`<div class="goal-actions"><button class="btn primary" type="button" onclick="advanceGoal('${g.id}')">＋ Add progress</button><button class="btn" type="button" onclick="completeGoal('${g.id}')">✓ Mark complete</button><button class="btn danger" type="button" onclick="deleteGoal('${g.id}')">Delete</button></div>`}</article>`};
+ $('activeGoals').innerHTML=active.map(card).join('')||'<div class="card empty">No active goals yet. Add your first goal above.</div>';
+ $('completedGoals').innerHTML=done.map(card).join('')||'<div class="card empty">Your completed goals will appear here.</div>';
+}
+function finishGoal(g){if(!g||g.completed)return;g.completed=true;g.progress=Math.max(1,Number(g.target)||1);g.completedAt=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});save();showCelebration('Well done! Goal completed 🎉',g.title+' — you made it happen.');}
+function advanceGoal(id){const g=db.goals.find(x=>x.id===id);if(!g||g.completed)return;g.progress=Math.min(Math.max(1,Number(g.target)||1),(Number(g.progress)||0)+1);if(g.progress>=g.target)finishGoal(g);else{save();toast('Progress updated');}}
+function completeGoal(id){const g=db.goals.find(x=>x.id===id);if(g)finishGoal(g)}
+function deleteGoal(id){if(!confirm('Delete this goal?'))return;db.goals=db.goals.filter(g=>g.id!==id);save();toast('Goal deleted')}
+$('goalForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget),title=String(f.get('title')||'').trim(),target=Math.max(1,Math.min(1000,Number(f.get('target'))||1));if(!title)return;db.goals.push({id:'goal-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,description:String(f.get('description')||'').trim(),targetDate:String(f.get('targetDate')||''),target,progress:0,completed:false,createdAt:new Date().toISOString()});e.currentTarget.reset();e.currentTarget.elements.target.value=1;save();renderGoals();toast('Goal added');});
+
+// ============================================================
+// 7. ACHIEVEMENTS AND MILESTONES
+// ============================================================
+function combinedBalance(){return accountBalance('SBI')+accountBalance('HDFC')}
+function defaultAchievements(){return [{id:'first-income',title:'First income recorded',desc:'Your first deposit is in Ledger.',icon:'💸',test:()=>db.transactions.some(t=>t.type==='income')},{id:'first-month',title:'First month tracked',desc:'Record an expense to begin tracking.',icon:'🗓️',test:()=>db.transactions.some(t=>t.type==='expense')},{id:'budget-set',title:'Budget planner',desc:'Create your first category budget.',icon:'🎯',test:()=>Object.keys(db.budgets||{}).length>0},{id:'recurring-set',title:'Future ready',desc:'Set up your first recurring reminder.',icon:'🔔',test:()=>db.recurring.length>0}]}
+function balanceMilestoneId(v){return 'balance-'+String(v)}
+function showCelebration(title,desc){if(!$('celebration')||!$('celebrateTitle')||!$('celebrateText')||!$('confetti'))return;$('celebrateTitle').textContent=title;$('celebrateText').textContent=desc;let c=$('confetti');c.innerHTML='';for(let i=0;i<105;i++){let el=document.createElement('i');el.style.setProperty('--x',Math.random()*100+'%');el.style.setProperty('--drift',(Math.random()*240-120)+'px');el.style.setProperty('--dur',(2.4+Math.random()*2.3)+'s');el.style.setProperty('--rot',Math.random()*360+'deg');el.style.setProperty('--c',['#ffd166','#8b7cff','#40d9cf','#ff7aa8','#ffffff'][i%5]);el.style.animationDelay=(Math.random()*.65)+'s';c.appendChild(el)}$('celebration').classList.add('show');$('celebration').setAttribute('aria-hidden','false')}
+let celebrationQueue=[];
+function closeCelebration(){
+ $('celebration').classList.remove('show');
+ $('celebration').setAttribute('aria-hidden','true');
+ if(celebrationQueue.length){const next=celebrationQueue.shift();setTimeout(()=>showCelebration(next.title,next.desc),350)}
+}
+if($('closeCelebration')) $('closeCelebration').onclick=closeCelebration; if($('celebrateDone')) $('celebrateDone').onclick=closeCelebration;
+if($('celebration')) $('celebration').addEventListener('click',e=>{if(e.target===$('celebration'))closeCelebration()});
+function checkAchievements(celebrate=true){
+ db.achievements=db.achievements||{unlocked:[],milestones:[10000,25000,50000,100000,200000]};
+ db.achievements.unlocked=Array.isArray(db.achievements.unlocked)?db.achievements.unlocked:[];
+ db.achievements.celebrated=Array.isArray(db.achievements.celebrated)?db.achievements.celebrated:[];
+ db.achievements.milestones=Array.isArray(db.achievements.milestones)?db.achievements.milestones.map(Number).filter(v=>Number.isFinite(v)&&v>0):[10000,25000,50000,100000,200000];
+ const balance=Number(accountBalance('SBI'))+Number(accountBalance('HDFC'));
+ const fresh=[];
+ db.achievements.milestones.slice().sort((a,b)=>a-b).forEach(v=>{const id=balanceMilestoneId(v);if(balance>=v&&!db.achievements.unlocked.includes(id)){db.achievements.unlocked.push(id);fresh.push({id,title:money(v)+' balance milestone!',desc:'Your combined SBI and HDFC balance has reached '+money(v)+'.'});}});
+ defaultAchievements().forEach(a=>{if(a.test()&&!db.achievements.unlocked.includes(a.id)){db.achievements.unlocked.push(a.id);fresh.push({id:a.id,title:a.title+' unlocked!',desc:a.desc});}});
+ const pending=db.achievements.unlocked.filter(id=>!db.achievements.celebrated.includes(id));
+ if(celebrate&&pending.length){
+  const items=pending.map(id=>{const item=fresh.find(a=>a.id===id),val=String(id).startsWith('balance-')?Number(String(id).slice(8)):null,standard=defaultAchievements().find(a=>a.id===id);return{id,title:item?.title||(val?money(val)+' balance milestone!':(standard?.title||'Achievement unlocked!')),desc:item?.desc||(val?'Your combined SBI and HDFC balance has reached '+money(val)+'.':(standard?.desc||'You reached a Ledger achievement.'))};});
+  items.sort((a,b)=>{const av=String(a.id).startsWith('balance-')?Number(String(a.id).slice(8)):Infinity,bv=String(b.id).startsWith('balance-')?Number(String(b.id).slice(8)):Infinity;return av-bv;});
+  items.forEach(item=>db.achievements.celebrated.push(item.id));
+  const first=items.shift();if(first){celebrationQueue.push(...items);showCelebration(first.title,first.desc)}
+ }
+ // Persistence is handled by the encrypted save() path; never write plaintext here.
+ return fresh.length;
+}
+function renderAchievements(){
+ let ach=db.achievements||{unlocked:[],milestones:[10000,25000,50000,100000,200000]},balance=combinedBalance(),targets=ach.milestones.slice().sort((a,b)=>a-b),next=targets.find(v=>v>balance);
+ $('achievementCount').textContent=ach.unlocked.length;
+ $('nextMilestone').textContent=next?money(next):'All reached!';
+ let prev=targets.filter(v=>v<=balance).pop()||0,goal=next||prev,progress=next?Math.max(0,Math.min(100,(balance-prev)/(next-prev)*100)):100;
+ $('milestoneProgressText').textContent=next?`${money(balance)} saved · ${money(next-balance)} to go (${progress.toFixed(0)}%)`:'Every configured balance milestone reached';
+ $('milestoneList').innerHTML=targets.map(v=>{let hit=balance>=v;return `<div class="milestone-item"><div style="flex:1"><b>${hit?'🏆':'🔒'} ${money(v)}</b><div class="milestone-progress"><span style="width:${Math.min(100,balance/v*100)}%"></span></div><small class="muted">${hit?'Unlocked':' '+money(Math.max(0,v-balance))+' to go'}</small></div><span class="muted">${hit?'✓':''}</span></div>`}).join('');
+ let cards=targets.map(v=>({id:balanceMilestoneId(v),title:money(v)+' balance',desc:'Combined SBI + HDFC balance milestone',icon:'🏦'})).concat(defaultAchievements());
+ $('achievementGrid').innerHTML=cards.map(a=>{let hit=ach.unlocked.includes(a.id);return `<div class="achievement-card ${hit?'unlocked':'locked'}"><div class="achievement-icon">${hit?a.icon:'🔒'}</div><b>${a.title}</b><small>${hit?'Unlocked · ': 'Locked · '}${a.desc}</small></div>`}).join('');
+}
+$('milestoneForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const input=e.currentTarget.elements.target;
+ const v=Number(input.value);
+ if(!Number.isFinite(v)||v<=0){toast('Enter a milestone amount greater than zero');input.focus();return}
+ db.achievements=db.achievements||{unlocked:[],milestones:[]};
+ db.achievements.unlocked=Array.isArray(db.achievements.unlocked)?db.achievements.unlocked:[];
+ db.achievements.milestones=Array.isArray(db.achievements.milestones)?db.achievements.milestones:[];
+ if(db.achievements.milestones.some(x=>Number(x)===v)){toast('That milestone already exists');input.focus();return}
+ db.achievements.milestones.push(v);
+ db.achievements.milestones.sort((a,b)=>a-b);
+ input.value='';
+ if(save()) toast('Milestone '+money(v)+' added');
+});
+
+const oldRenderAll=renderAll;renderAll=()=>{oldRenderAll();renderPlanning()};
+// V13: encrypted vault with user-selected PIN and independent recovery PIN.
+// ============================================================
+// 8. SECURITY: PIN, RECOVERY PIN, ENCRYPTION AND AUTO-LOCK
+// ============================================================
+const LEDGER_SECURITY_META='ledger-security-v13',LEDGER_PIN_FAIL_KEY=KEY+'-pin-failures';
+let ledgerCryptoKey=null,ledgerKdfSalt=null,ledgerWriteChain=Promise.resolve(),ledgerLastActivity=Date.now(),ledgerIdleTimer=null,pinRecoveryRequired=false;
+function failedPinAttempts(){const n=Number(localStorage.getItem(LEDGER_PIN_FAIL_KEY)||0);return Number.isFinite(n)?Math.max(0,Math.floor(n)):0}
+function clearFailedPinAttempts(){localStorage.removeItem(LEDGER_PIN_FAIL_KEY)}
+const LEDGER_IDLE_MS=5*60*1000, enc=new TextEncoder(), dec=new TextDecoder();
+let securityMode='';
+function bytesToB64(bytes){let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s)}
+function b64ToBytes(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function deriveWrapKey(pin,salt){const material=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+// A PIN does not encrypt the database directly. It unlocks a wrapped copy of the random vault key.
+async function wrapVaultKey(vaultKey,pin){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),wrap=await deriveWrapKey(pin,salt),raw=await crypto.subtle.exportKey('raw',vaultKey),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},wrap,raw);return{salt:bytesToB64(salt),iv:bytesToB64(iv),ciphertext:bytesToB64(new Uint8Array(cipher))}}
+async function unwrapVaultKey(wrapped,pin){const wrap=await deriveWrapKey(pin,b64ToBytes(wrapped.salt)),raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64ToBytes(wrapped.iv)},wrap,b64ToBytes(wrapped.ciphertext));return crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},true,['encrypt','decrypt'])}
+// AES-GCM encrypts the complete Ledger data object before it is written to LocalStorage.
+async function encryptVault(dbObj,key){const iv=crypto.getRandomValues(new Uint8Array(12)),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(dbObj)));return{iv:bytesToB64(iv),ciphertext:bytesToB64(new Uint8Array(cipher))}}
+async function decryptVault(payload,key){const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64ToBytes(payload.iv)},key,b64ToBytes(payload.ciphertext));return normalizeDB(JSON.parse(dec.decode(raw)))}
+function isV13(x){return x&&x.format==='ledger-vault-v13'&&x.data&&x.pinWrap&&x.recoveryWrap}
+function showSecurity(mode,message){securityMode=mode;$('securityTitle').textContent=mode==='setup'?'Create your Ledger PIN':mode==='legacy'?'Upgrade your Ledger security':mode==='recover'?'Recover Ledger access':'Unlock Ledger';$('securityMessage').textContent=message;$('securityPass').value='';$('securityConfirm').value='';$('securityRecovery').value='';$('securityLegacyPass').value='';$('securityNewPin').value='';$('securityNewConfirm').value='';$('securityPass').style.display=['recover','legacy'].includes(mode)?'none':'block';$('securityConfirm').style.display=mode==='setup'?'block':'none';$('securityRecovery').style.display=mode==='recover'?'block':'none';$('securityLegacyPass').style.display=mode==='legacy'?'block':'none';$('securityNewPin').style.display=mode==='legacy'?'block':'none';$('securityNewConfirm').style.display=mode==='legacy'?'block':'none';$('securityRecoveryReveal').style.display='none';$('securitySubmit').style.display='block';$('securityRecoverBtn').style.display=mode==='unlock'?'block':'none';$('securityBackBtn').style.display=mode==='recover'&&!pinRecoveryRequired?'block':'none';$('securityError').textContent='';$('securitySubmit').textContent=mode==='unlock'?'Unlock Ledger':mode==='recover'?'Recover':'Continue';$('securityGate').style.display='grid';setTimeout(()=>(mode==='recover'?$('securityRecovery'):$('securityPass')).focus(),50)}
+function hideSecurity(){$('securityGate').style.display='none';$('securityPass').value='';$('securityConfirm').value='';$('securityRecovery').value=''}
+function clearLedgerMemory(){db=null;ledgerCryptoKey=null;showSecurity('unlock','Ledger is locked after inactivity. Enter your PIN to continue.')}
+function randomRecoveryPin(){const a=crypto.getRandomValues(new Uint8Array(6));let n=0n;for(const b of a)n=(n<<8n)+BigInt(b);return String(n%1000000000000n).padStart(12,'0')}
+async function persistVault(){if(!db||!ledgerCryptoKey)throw new Error('Vault is locked');const data=await encryptVault(db,ledgerCryptoKey);const envelope={format:'ledger-vault-v13',data,pinWrap:window._ledgerPinWrap,recoveryWrap:window._ledgerRecoveryWrap};localStorage.setItem(KEY,JSON.stringify(envelope));if(localStorage.getItem(KEY)!==JSON.stringify(envelope))throw new Error('Encrypted storage verification failed')}
+// save() is the only app persistence entry point after unlocking.
+save=()=>{if(!db||!ledgerCryptoKey){toast('Unlock Ledger before making changes.');return false}checkAchievements(true);const snapshot=JSON.parse(JSON.stringify(db));ledgerWriteChain=ledgerWriteChain.then(async()=>{const data=await encryptVault(snapshot,ledgerCryptoKey);const envelope={format:'ledger-vault-v13',data,pinWrap:window._ledgerPinWrap,recoveryWrap:window._ledgerRecoveryWrap};localStorage.setItem(KEY,JSON.stringify(envelope));if(localStorage.getItem(KEY)!==JSON.stringify(envelope))throw new Error('Encrypted save verification failed')}).catch(err=>{console.error('Encrypted Ledger save failed:',err);toast('ENCRYPTED SAVE FAILED. Export a backup and check browser storage.')});try{renderAll();renderPlanning();renderAchievements();renderGoals()}catch(err){console.error(err)}return true};
+async function createVault(pin,legacy){const recovery=randomRecoveryPin(),vaultKey=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);window._ledgerPinWrap=await wrapVaultKey(vaultKey,pin);window._ledgerRecoveryWrap=await wrapVaultKey(vaultKey,recovery);ledgerCryptoKey=vaultKey;db=normalizeDB(legacy||fresh());const data=await encryptVault(db,vaultKey);const envelope={format:'ledger-vault-v13',data,pinWrap:window._ledgerPinWrap,recoveryWrap:window._ledgerRecoveryWrap};localStorage.setItem(KEY,JSON.stringify(envelope));if(localStorage.getItem(KEY)!==JSON.stringify(envelope))throw new Error('Could not verify encrypted vault setup');$('securityRecoveryCode').textContent=recovery;$('securityRecoveryAck').checked=false;$('securityPass').style.display='none';$('securityConfirm').style.display='none';$('securityRecovery').style.display='none';$('securityLegacyPass').style.display='none';$('securityNewPin').style.display='none';$('securityNewConfirm').style.display='none';$('securityRecoveryReveal').style.display='block';$('securitySubmit').textContent='I saved my recovery PIN';$('securitySubmit').style.display='block';$('securityRecoverBtn').style.display='none';$('securityTitle').textContent='Save your recovery PIN';$('securityMessage').textContent='This is the only time Ledger will display this recovery PIN.';securityMode='reveal';}
+async function finishUnlock(key){clearFailedPinAttempts();pinRecoveryRequired=false;ledgerCryptoKey=key;const stored=JSON.parse(localStorage.getItem(KEY));db=await decryptVault(stored.data,key);window._ledgerPinWrap=stored.pinWrap;window._ledgerRecoveryWrap=stored.recoveryWrap;hideSecurity();$('unlockSkeleton').classList.add('show');await new Promise(resolve=>setTimeout(resolve,1150));renderAll();renderAchievements();renderGoals();resetLedgerIdle();$('unlockSkeleton').classList.remove('show')}
+async function migrateLegacyV12(oldPass,pin){const stored=JSON.parse(localStorage.getItem(KEY));const salt=b64ToBytes(stored.salt),material=await crypto.subtle.importKey('raw',enc.encode(oldPass),'PBKDF2',false,['deriveKey']),oldKey=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:stored.iterations||600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64ToBytes(stored.iv)},oldKey,b64ToBytes(stored.ciphertext));const legacy=normalizeDB(JSON.parse(dec.decode(plain)));await createVault(pin,legacy)}
+// Startup checks whether this is a new vault, a V12 migration, or an existing V13 vault.
+async function startLedgerSecurity(){if(!globalThis.crypto?.subtle){showSecurity('unlock','Web Crypto is unavailable. Open Ledger on localhost or HTTPS in a modern browser.');$('securitySubmit').disabled=true;return}const raw=localStorage.getItem(KEY);if(raw){const existing=JSON.parse(raw);if(isV13(existing)&&failedPinAttempts()>=3){pinRecoveryRequired=true;showSecurity('recover','Three incorrect PIN attempts. Use your 12-digit recovery PIN to regain access and set a new PIN.');return}}if(!raw){const old=localStorage.getItem('ledger-multibank-v3');window._legacyDB=old?normalizeDB(JSON.parse(old)):fresh();showSecurity('setup','Choose a numeric PIN between 4 and 8 digits. Your existing records will be preserved.')}else{const obj=JSON.parse(raw);if(isV13(obj))showSecurity('unlock','Enter your 4–8 digit PIN to decrypt your Ledger data.');else if(obj&&obj.version===1&&obj.ciphertext)showSecurity('legacy','Enter your old V12 passphrase, then choose a new 4–8 digit PIN.');else{window._legacyDB=normalizeDB(obj);showSecurity('setup','Existing Ledger records found. Choose a 4–8 digit PIN to encrypt them.')}}}
+$('securitySubmit').onclick=async()=>{try{if(securityMode==='reveal'){if(!$('securityRecoveryAck').checked){$('securityError').textContent='Confirm that you saved the recovery PIN.';return}hideSecurity();renderAll();renderAchievements();renderGoals();resetLedgerIdle();toast('Ledger vault secured');return}if(securityMode==='unlock'){const pin=$('securityPass').value;if(!/^\d{4,8}$/.test(pin)){ $('securityError').textContent='Enter a 4–8 digit numeric PIN.';return}const obj=JSON.parse(localStorage.getItem(KEY));const key=await unwrapVaultKey(obj.pinWrap,pin);await finishUnlock(key);toast('Ledger unlocked');return}if(securityMode==='legacy'){const oldPass=$('securityLegacyPass').value,newPin=$('securityNewPin').value,confirmNew=$('securityNewConfirm').value;if(!oldPass){$('securityError').textContent='Enter your previous V12 passphrase.';return}if(!/^\d{4,8}$/.test(newPin)){$('securityError').textContent='Choose a new PIN containing 4–8 numbers.';return}if(newPin!==confirmNew){$('securityError').textContent='New PINs do not match.';return}await migrateLegacyV12(oldPass,newPin);return}if(securityMode==='recover'){const recovery=$('securityRecovery').value;if(!/^\d{12}$/.test(recovery)){ $('securityError').textContent='Enter your 12-digit recovery PIN.';return}const obj=JSON.parse(localStorage.getItem(KEY));const key=await unwrapVaultKey(obj.recoveryWrap,recovery);ledgerCryptoKey=key;db=await decryptVault(obj.data,key);window._ledgerPinWrap=obj.pinWrap;window._ledgerRecoveryWrap=obj.recoveryWrap;showSecurity('setup','Recovery accepted. Choose a new 4–8 digit PIN.');securityMode='reset';return}const pin=$('securityPass').value,confirmPin=$('securityConfirm').value;if(!/^\d{4,8}$/.test(pin)){$('securityError').textContent='Choose a PIN containing 4–8 numbers.';return}if(pin!==confirmPin){$('securityError').textContent='PINs do not match.';return}if(securityMode==='reset'){const recovery=randomRecoveryPin();window._ledgerPinWrap=await wrapVaultKey(ledgerCryptoKey,pin);window._ledgerRecoveryWrap=await wrapVaultKey(ledgerCryptoKey,recovery);await persistVault();clearFailedPinAttempts();pinRecoveryRequired=false;$('securityRecoveryCode').textContent=recovery;$('securityRecoveryAck').checked=false;$('securityRecoveryReveal').style.display='block';$('securityPass').style.display='none';$('securityConfirm').style.display='none';$('securitySubmit').textContent='I saved my recovery PIN';$('securityTitle').textContent='Save your new recovery PIN';$('securityMessage').textContent='Your PIN has been reset. Save this replacement recovery PIN.';securityMode='reveal';return}await createVault(pin,window._legacyDB||fresh());}catch(err){console.error('Ledger security operation failed:',err);if(securityMode==='unlock'){$('securityPass').value='';const attempts=failedPinAttempts()+1;localStorage.setItem(LEDGER_PIN_FAIL_KEY,String(attempts));const panel=document.querySelector('.security-panel');panel.classList.remove('pin-rejected');void panel.offsetWidth;panel.classList.add('pin-rejected');setTimeout(()=>panel.classList.remove('pin-rejected'),450);if(attempts>=3){pinRecoveryRequired=true;showSecurity('recover','Three incorrect PIN attempts. Normal PIN access is locked. Enter your 12-digit recovery PIN to regain access and set a new PIN.')}else{$('securityError').textContent='That PIN is incorrect. '+(3-attempts)+' attempt'+(3-attempts===1?'':'s')+' remaining.';$('securityPass').focus()}}else{console.error('Ledger recovery/PIN reset failed:',err);$('securityError').textContent=securityMode==='reset'?'Could not save the new PIN. Your existing vault has not been intentionally cleared; please retry and keep this browser data intact.':'Could not unlock or save. Check the details and keep your stored data intact.'}}};
+$('securityRecoverBtn').onclick=()=>showSecurity('recover','Enter your 12-digit recovery PIN to regain access and set a new login PIN.');$('securityBackBtn').onclick=()=>showSecurity('unlock','Enter your normal Ledger PIN.');
+$('securityPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('securitySubmit').click()});$('securityConfirm').addEventListener('keydown',e=>{if(e.key==='Enter')$('securitySubmit').click()});$('securityRecovery').addEventListener('keydown',e=>{if(e.key==='Enter')$('securitySubmit').click()});$('securityLegacyPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('securitySubmit').click()});$('securityNewPin').addEventListener('keydown',e=>{if(e.key==='Enter')$('securitySubmit').click()});$('securityNewConfirm').addEventListener('keydown',e=>{if(e.key==='Enter')$('securitySubmit').click()});
+function resetLedgerIdle(){ledgerLastActivity=Date.now();clearInterval(ledgerIdleTimer);ledgerIdleTimer=setInterval(()=>{if(db&&Date.now()-ledgerLastActivity>=LEDGER_IDLE_MS){clearInterval(ledgerIdleTimer);clearLedgerMemory()}},1000)}
+['pointerdown','keydown','touchstart','mousemove'].forEach(ev=>document.addEventListener(ev,()=>{if(db)ledgerLastActivity=Date.now()},{passive:true}));document.addEventListener('visibilitychange',()=>{if(document.hidden&&db)ledgerLastActivity=Date.now()-LEDGER_IDLE_MS});$('lockNowBtn').onclick=()=>{if(db)clearLedgerMemory()};
+startLedgerSecurity().catch(err=>{console.error(err);showSecurity('unlock','Ledger could not start. Do not clear storage; check the console or restore a backup.')});
+</script></body></html>
